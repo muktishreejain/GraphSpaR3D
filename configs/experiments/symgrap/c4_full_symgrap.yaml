@@ -1,0 +1,28 @@
+# C4: Full Proposed SymGrap (Confidence-Weighted + Probabilistic Traversal + Multi-Hypothesis + Occlusion Ops + Calibrated Abstention)
+experiment:
+  ablation_id: "C4"
+  name: "symgrap_c4_full_proposed"
+  branch: "feature/journal"
+  seed: 42
+
+symgrap_journal:
+  ablation_id: "C4"
+  confidence_weighted: true
+  probabilistic_traversal: true
+  occlusion_aware_ops: true
+  multi_hypothesis:
+    enabled: true
+    max_hypotheses: 6
+    min_hypothesis_weight: 0.04
+    uncertain_edge_threshold: 0.35
+    include_unconfirmed_node_branches: true
+  abstention:
+    enabled: true
+    min_answer_confidence: 0.38
+    min_referent_support_mass: 0.25
+    abstain_on_unconfirmed_only: true
+    temperature: 1.0
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

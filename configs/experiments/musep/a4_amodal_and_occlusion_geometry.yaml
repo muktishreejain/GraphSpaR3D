@@ -1,0 +1,52 @@
+# A4: Amodal Segmentation + Occlusion-Aware Monocular Geometry
+experiment:
+  ablation_id: "A4"
+  name: "musep_a4_amodal_and_occlusion_geometry"
+  branch: "experiment/musep/occlusion-severity"
+  seed: 42
+
+amodal:
+  ablation_id: "A4"
+  enabled: true
+  backend: "self_contained"
+  enforce_visible_superset: true
+  ratio_estimator: "binary_area"
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    untrained_checkpoint_policy: "strict"
+
+occlusion_geometry:
+  enabled: true
+  min_points_threshold: 40
+  fallback_to_2d: true
+  save_pointclouds_npz: true
+  depth_consistency:
+    enable_boundary_desmear: true
+    erode_occluder_border_px: 2
+    occluder_depth_cliff_min: 0.03
+    enable_mad_filter: true
+    mad_outlier_sigma: 2.8
+  amodal_depth:
+    enabled: true
+    method: "harmonic_jacobian"
+    enforce_occluder_clearance: true
+  partial_geometry:
+    enable_hidden_completion: true
+    enable_symmetry_thickness_prior: true
+    export_policy: "uncertainty_weighted_amodal"
+
+uncertainty_estimation:
+  enabled: false
+
+occlusion_severity:
+  enabled: false
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+  write_integrated_v1_1: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

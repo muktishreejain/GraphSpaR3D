@@ -1,0 +1,20 @@
+# D1: Occlusion-Specific Counterfactual Validation (5 Simulated Intervention Families)
+experiment:
+  ablation_id: "D1"
+  name: "explain_d1_occlusion_counterfactual"
+  branch: "experiment/explainability/counterfactual-occlusion"
+  seed: 42
+
+explainability_journal:
+  ablation_id: "D1"
+  uncertainty_graph_cot_enabled: false
+  occlusion_counterfactual:
+    enabled: true
+    uncertain_edge_threshold: 0.35
+    max_interventions_per_type: 4
+  vlm_comparison:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

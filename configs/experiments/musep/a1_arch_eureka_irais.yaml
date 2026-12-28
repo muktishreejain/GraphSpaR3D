@@ -1,0 +1,30 @@
+# Component Ablation A1-arch-eureka — External EUREKA / IRAIS Amodal Segmentation
+experiment:
+  ablation_id: "A1_arch_eureka_irais"
+  name: "musep_a1_eureka_irais_external"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+
+amodal:
+  ablation_id: "A1_arch_eureka_irais"
+  enabled: true
+  backend: "eureka_irais"
+  enforce_visible_superset: true
+  ratio_estimator: "binary_area"
+  eureka_irais:
+    variant: "eureka"
+    repo_path: "external/EUREKA_IRAIS"
+    checkpoint_path: "checkpoints/amodal/eureka_irais/amodal_best.pth"
+    mask_threshold: 0.50
+
+musep_runner:
+  run_vggt_and_depth_split: true
+  run_attributes_and_lifting: true
+  run_post_perception_filters: true
+  skip_visualizations: true

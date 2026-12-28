@@ -1,0 +1,38 @@
+# Component Ablation A1-arch-no-ctx — Self-Contained Amodal Without Co-Occurring Occluder Context
+experiment:
+  ablation_id: "A1_arch_no_occluder_ctx"
+  name: "musep_a1_self_contained_no_occluder_ctx"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+
+amodal:
+  ablation_id: "A1_arch_no_occluder_ctx"
+  enabled: true
+  backend: "self_contained"
+  enforce_visible_superset: true
+  ratio_estimator: "binary_area"
+  min_valid_pixels: 10
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    roi_size: 224
+    roi_expand_factor: 2.2
+    hidden_dim: 128
+    num_attention_heads: 4
+    dropout: 0.10
+    amodal_prob_threshold: 0.50
+    occluded_prob_threshold: 0.45
+    use_occluder_context: false
+    untrained_checkpoint_policy: "strict"
+
+musep_runner:
+  run_vggt_and_depth_split: true
+  run_attributes_and_lifting: true
+  run_post_perception_filters: true
+  skip_visualizations: true

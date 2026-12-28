@@ -1,0 +1,21 @@
+# Component Ablation C4-NoAbstain: Full Probabilistic SymGrap Forced-Answer Mode (Abstention Disabled)
+experiment:
+  ablation_id: "C4_comp_no_abstention"
+  name: "symgrap_c4_no_abstention"
+  branch: "experiment/symgrap/multi-hypothesis"
+  seed: 42
+
+symgrap_journal:
+  ablation_id: "C4_comp_no_abstention"
+  confidence_weighted: true
+  probabilistic_traversal: true
+  occlusion_aware_ops: true
+  multi_hypothesis:
+    enabled: true
+    max_hypotheses: 6
+  abstention:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

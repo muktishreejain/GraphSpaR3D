@@ -1,0 +1,25 @@
+# Component Ablation A2-comp-obs-export — Compute Inferred Geometry But Export Observed Bounds Only
+experiment:
+  ablation_id: "A2_comp_observed_export"
+  name: "musep_a2_observed_only_export"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+
+amodal:
+  enabled: false
+
+occlusion_geometry:
+  enabled: true
+  partial_geometry:
+    enable_hidden_completion: true
+    export_policy: "observed_only"
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true

@@ -1,0 +1,45 @@
+# Component Ablation SEV2: Multi-Cue Calibrated / Ordinal Severity Estimator
+experiment:
+  ablation_id: "SEV2"
+  name: "musep_sev2_multicue_calibrated"
+  branch: "experiment/musep/occlusion-severity"
+  seed: 42
+
+amodal:
+  ablation_id: "SEV2"
+  enabled: true
+  backend: "self_contained"
+  enforce_visible_superset: true
+  save_prob_maps: true
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    untrained_checkpoint_policy: "strict"
+
+occlusion_geometry:
+  enabled: true
+  save_pointclouds_npz: true
+
+uncertainty_estimation:
+  enabled: true
+  temperature_scaling_json: "checkpoints/calibration/musep_temperatures.json"
+
+occlusion_severity:
+  enabled: true
+  estimator: "multicue_calibrated"
+  thresholds_json: "checkpoints/severity/calibrated_severity_thresholds.json"
+  ordinal_head_checkpoint: "checkpoints/severity/ordinal_severity_head.pt"
+  thresholds:
+    no_occlusion_max: 0.05
+    mild_occlusion_max: 0.25
+    moderate_occlusion_max: 0.55
+    min_amodal_confidence: 0.30
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+  write_integrated_v1_1: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

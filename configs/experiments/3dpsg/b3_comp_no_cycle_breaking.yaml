@@ -1,0 +1,23 @@
+# Component Ablation B3-NoCycleBreak: Probabilistic Spatial Edges without Directed Cycle Breaking
+experiment:
+  ablation_id: "B3_comp_no_cycle_breaking"
+  name: "3dpsg_b3_no_cycle_breaking"
+  branch: "experiment/3dpsg/adaptive-refinement"
+  seed: 42
+
+psg3d_journal:
+  ablation_id: "B3_comp_no_cycle_breaking"
+  probabilistic_association:
+    enabled: false
+  explicit_occlusion_edges:
+    enabled: false
+  adaptive_refinement:
+    enabled: true
+    enable_cycle_breaking: false
+    enable_occlusion_depth_consistency: false
+  missing_object_hypotheses:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

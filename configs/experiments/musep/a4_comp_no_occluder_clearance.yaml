@@ -1,0 +1,33 @@
+# Component Ablation A4-comp-no-clearance — Amodal Depth Without Front-Occluder Clearance Constraint
+experiment:
+  ablation_id: "A4_comp_no_occluder_clearance"
+  name: "musep_a4_no_occluder_clearance"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+
+amodal:
+  enabled: true
+  backend: "self_contained"
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+
+occlusion_geometry:
+  enabled: true
+  amodal_depth:
+    enabled: true
+    method: "harmonic_jacobian"
+    enforce_occluder_clearance: false
+  partial_geometry:
+    enable_hidden_completion: true
+    export_policy: "uncertainty_weighted_amodal"
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true

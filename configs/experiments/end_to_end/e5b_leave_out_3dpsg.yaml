@@ -1,0 +1,51 @@
+# E5b (Leave-One-Module-Out): Full System WITHOUT Improved 3DPSG (A5 + B0 + C4 + D4)
+experiment:
+  ablation_id: "E5b_no_3dpsg_ext"
+  name: "e2e_e5b_leave_out_3dpsg"
+  branch: "feature/journal"
+  seed: 42
+
+amodal:
+  ablation_id: "A5"
+  enabled: true
+  backend: "self_contained"
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+occlusion_geometry:
+  enabled: true
+uncertainty_estimation:
+  enabled: true
+occlusion_severity:
+  enabled: true
+
+psg3d_journal:
+  ablation_id: "B0"
+  probabilistic_association:
+    enabled: false
+  explicit_occlusion_edges:
+    enabled: false
+  adaptive_refinement:
+    enabled: false
+  missing_object_hypotheses:
+    enabled: false
+
+symgrap_journal:
+  ablation_id: "C4"
+  confidence_weighted: true
+  probabilistic_traversal: true
+  occlusion_aware_ops: true
+  multi_hypothesis:
+    enabled: true
+  abstention:
+    enabled: true
+
+explainability_journal:
+  ablation_id: "D4"
+  uncertainty_graph_cot_enabled: true
+  occlusion_counterfactual:
+    enabled: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

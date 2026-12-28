@@ -1,0 +1,45 @@
+# ZS2: ZeroShape-W Single-Image Object Reconstruction Registered to Observed VGGT Anchors
+experiment:
+  ablation_id: "ZS2"
+  name: "musep_zs2_zeroshape_w_only"
+  branch: "experiment/musep/zeroshape-comparison"
+  seed: 42
+
+amodal:
+  ablation_id: "ZS2"
+  enabled: true
+  backend: "self_contained"
+  enforce_visible_superset: true
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    untrained_checkpoint_policy: "strict"
+
+occlusion_geometry:
+  enabled: true
+  min_points_threshold: 40
+  fallback_to_2d: true
+  save_pointclouds_npz: true
+
+zeroshape_w:
+  repo_path: "external/ZeroShape"
+  checkpoint_path: "checkpoints/geometry/zeroshape_w/zeroshape_w.pt"
+  entrypoint_module: "zeroshape.inference"
+  entrypoint_class: "ZeroShapePredictor"
+  crop_resolution: 224
+  max_sampled_points: 1024
+  icp_iterations: 12
+  min_observed_anchor_points: 25
+  uncertainty_blend_cap: 0.75
+  strict_availability: true
+
+zeroshape_comparison:
+  mode: "zs2_zeroshape_w_only"
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

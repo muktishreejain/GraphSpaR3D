@@ -1,0 +1,20 @@
+# C1: Confidence-Weighted Symbolic Execution (Poisson-Binomial Count, Calibrated Node/Attribute Posteriors)
+experiment:
+  ablation_id: "C1"
+  name: "symgrap_c1_confidence_weighted"
+  branch: "experiment/symgrap/confidence-weighted"
+  seed: 42
+
+symgrap_journal:
+  ablation_id: "C1"
+  confidence_weighted: true
+  probabilistic_traversal: false
+  occlusion_aware_ops: false
+  multi_hypothesis:
+    enabled: false
+  abstention:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

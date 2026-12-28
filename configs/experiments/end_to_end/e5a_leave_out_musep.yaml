@@ -1,0 +1,48 @@
+# E5a (Leave-One-Module-Out): Full System WITHOUT Improved MuSeP (A0 + B5 + C4 + D4)
+experiment:
+  ablation_id: "E5a_no_musep_ext"
+  name: "e2e_e5a_leave_out_musep"
+  branch: "feature/journal"
+  seed: 42
+
+amodal:
+  ablation_id: "A0"
+  enabled: false
+occlusion_geometry:
+  enabled: false
+uncertainty_estimation:
+  enabled: false
+occlusion_severity:
+  enabled: false
+
+psg3d_journal:
+  ablation_id: "B5"
+  probabilistic_association:
+    enabled: true
+  explicit_occlusion_edges:
+    enabled: true
+  adaptive_refinement:
+    enabled: true
+  missing_object_hypotheses:
+    enabled: true
+
+symgrap_journal:
+  ablation_id: "C4"
+  confidence_weighted: true
+  probabilistic_traversal: true
+  occlusion_aware_ops: true
+  multi_hypothesis:
+    enabled: true
+    max_hypotheses: 6
+  abstention:
+    enabled: true
+
+explainability_journal:
+  ablation_id: "D4"
+  uncertainty_graph_cot_enabled: true
+  occlusion_counterfactual:
+    enabled: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

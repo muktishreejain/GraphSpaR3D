@@ -1,0 +1,28 @@
+# Component Ablation A2-comp-depth — Depth Consistency & Boundary Desmearing Only (No Hidden Completion)
+experiment:
+  ablation_id: "A2_comp_depth_consistency_only"
+  name: "musep_a2_depth_consistency_only"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+
+amodal:
+  enabled: false
+
+occlusion_geometry:
+  enabled: true
+  depth_consistency:
+    enable_boundary_desmear: true
+    enable_mad_filter: true
+  partial_geometry:
+    enable_hidden_completion: false
+    export_policy: "observed_only"
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true

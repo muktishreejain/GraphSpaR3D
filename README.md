@@ -354,3 +354,68 @@ This work builds on several open models and datasets:
 - [CLEVR and CLEVR-CoGenT](https://cs.stanford.edu/people/jcjohns/clevr/) (Johnson et al., CVPR 2017)
 
 We thank their authors for releasing them.
+
+
+---
+
+# GraphSpaR3D — Journal Extension (Consolidated Codebase on `feature/journal`)
+
+> **Execution Status:** `CODE_GENERATED_NOT_EXECUTED`  
+> Every journal-extension module, adapter, dataset loader, configuration, training script, ablation runner, and evaluation suite below has been generated and consolidated onto `feature/journal` while preserving 100% of the original GraphSpaR3D baseline untouched. **No experiments, trainings, tests, or evaluations have been executed yet.**
+
+## 1. Journal-Extension Research Identity & Non-Negotiable Single-Image Protocol
+
+The journal extension strictly preserves GraphSpaR3D's single-image VQA contract:
+- **Inference Input:** `One RGB image + one natural-language question`
+- **Inference Output:** `Answer + structured reasoning trace + calibrated confidence + explainable evidence`
+- **Strict Separation of Observed vs. Inferred Evidence:** Visible pixels (`observed_rgb`) and observed VGGT surface points (`observed_vggt`) are never conflated with inferred amodal pixels (`inferred_amodal`), inferred hidden 3D geometry, conservative `unconfirmed_hypotheses`, or simulated counterfactual interventions (`is_actual_observation: false`).
+- **Prohibited at Inference:** Multi-view RGB, RGB-D depth scans, point-cloud scans, ground-truth masks, ground-truth depth, or scene JSON annotations (guarded by `require_ground_truth_authorization(...)`).
+
+## 2. Four-Module Journal-Extension Architecture
+
+| Phase | Module | Parallel Journal Package | Core Extensions & Ablations | Guide |
+|---|---|---|---|---|
+| **Phase 1** | **MuSeP** | `graphspar3d/musep/{amodal,geometry,zeroshape,uncertainty,severity,integrated}` | Trainable DINOv2+SAM2 amodal completion + CObL/EUREKA adapters; boundary-desmeared VGGT + harmonic Jacobian amodal depth + ZeroShape-W comparison (`ZS0`–`ZS3`); 6-channel decoupled uncertainty & calibration (Temperature Scaling, MC Dropout, Deep Ensembles); 4-tier multi-cue occlusion severity (`SEV0`–`SEV2`); `A0`–`A5` | [`experiments/musep/README.md`](experiments/musep/README.md) |
+| **Phase 2** | **3DPSG** | `graphspar3d/psg3d/journal` | 8-cue probabilistic object association with occluder–occludee merge veto; explicit directed `occlusion_edges` separated from `spatial_edges` with multi-occluder ambiguity groups; cycle-breaking adaptive graph refinement; 3-tier observation & conservative `unconfirmed_hypotheses`; $\mathcal{L}_{\text{graph}}$ trainer; `B0`–`B5` | [`experiments/3dpsg/README.md`](experiments/3dpsg/README.md) |
+| **Phase 3** | **SymGrap** | `graphspar3d/symgrap/journal` | Confidence-weighted execution (Poisson-binomial count DP, noisy-OR existence); probabilistic multi-target relation traversal; pruned multi-hypothesis marginalization $P(y\mid I,Q)=\sum_G P(y\mid G,Q)P(G\mid I)$; explicit occlusion operators; calibrated abstention; `C0`–`C4` | [`experiments/symgrap/README.md`](experiments/symgrap/README.md) |
+| **Phase 4** | **Dual Explainability** | `graphspar3d/explain/journal` | 5 occlusion-specific counterfactual intervention families; provenance-grounded Uncertainty-Aware Graph-CoT; 7-metric causal/trace faithfulness evaluator; 4-way VLM explanation comparator with immutable locked symbolic answer; `D0`–`D4` | [`experiments/explainability/README.md`](experiments/explainability/README.md) |
+| **Phase 5** | **End-to-End System** | `graphspar3d/pipeline/journal_end_to_end.py` | Unified single-image pipeline (`JournalGraphSpaR3DPipeline`) and cumulative + leave-one-module-out ablations `E0`–`E5` (`E5a`–`E5d`) | [`experiments/end_to_end/README.md`](experiments/end_to_end/README.md) |
+
+## 3. Supported Datasets & Modality Protocols (`graphspar3d/datasets/`)
+
+| Dataset Key | Type | Supported Tasks | Modality & Protocol Notes |
+|---|---|---|---|
+| `clevr` | Synthetic 3D VQA | MuSeP, 3DPSG, SymGrap, Explain, E2E | Official `train`/`val`/`test` splits; GT gated behind `allow_ground_truth=True` |
+| `cogent` | Synthetic Compositional VQA | MuSeP, 3DPSG, SymGrap, Explain, E2E | Official `trainA`/`valA`/`valB`/`testA`/`testB` splits |
+| `clevr_spatialocc_10k` | Spatial & Occlusion VQA | MuSeP, 3DPSG, SymGrap, Explain, E2E | Primary 19,974-QA spatial/occlusion/counterfactual benchmark |
+| `super_clevr_3d` | Articulated/Parts 3D VQA | MuSeP, 3DPSG, SymGrap, Explain, E2E | Parts, 3D poses, and occlusion relationships (`data/Super_CLEVR_3D`) |
+| `scanqa_single_frame` | Real Indoor 3D VQA | MuSeP, 3DPSG, SymGrap, Explain, E2E | **Single-RGB-frame protocol** (`graphspar3d_single_frame_scanqa`, answer-free keyframe selection; reported strictly separately from full-3D RGB-D ScanQA) |
+| `kins` | Real Driving Amodal | MuSeP amodal & severity (`no_qa`) | Visible (`inmodal_seg`) + amodal (`segmentation`); `supports_vqa=False`, `supports_3d_geometry_gt=False` |
+| `cocoa` | Real Layered Occlusion | MuSeP amodal/severity + 3DPSG occlusion edges (`no_qa`) | Visible/amodal masks, `occlude_rate`, and pairwise depth-layer occlusion edges; `supports_vqa=False` |
+| `d2sa` | Real Retail Amodal | MuSeP amodal & severity (`no_qa`) | Visible + amodal RLE masks; `supports_vqa=False`, `supports_3d_geometry_gt=False` |
+| `scannet_geometry_eval` / `scannetpp_geometry_eval` | Real Indoor RGB -> Metric 3D | MuSeP & 3DPSG 3D geometry supervision/eval (`no_qa`) | Single RGB frame at inference; depth + intrinsics + 2D instance masks gated behind `allow_ground_truth=True` |
+
+## 4. Recommended Future Module Execution Order
+
+1. **Verify environment & baseline checkpoints:** Use the existing pinned Python 3.10 environment (`requirements.txt` / `environment.yml`) and verify `checkpoints/{sam2,vggt,dinov2_vitb14,shape_classifier_best.pth,color_classifier_best.pth,material_classifier_best.pth}`.
+2. **Train & calibrate self-contained perception heads (Phase 1):**
+   - `python tools/experiments/musep/train_amodal_completer.py --config configs/experiments/musep/a1_amodal_segmentation.yaml --dataset clevr`
+   - `python tools/experiments/musep/calibrate_severity_thresholds.py --dataset clevr --split train`
+   - `python tools/experiments/musep/fit_musep_temperature_scaling.py --run_dir outputs/experiments/musep/a3_uncalibrated_val --dataset clevr_spatialocc_10k`
+3. **Run & evaluate MuSeP ablations (`A0`–`A5`, `SEV0`–`SEV2`, `ZS0`–`ZS3`):**
+   - `python tools/experiments/musep/run_musep_ablation_suite.py --suite A0 A1 A2 A3 A4 A5 --dataset clevr_spatialocc_10k --split val --output_root outputs/experiments/musep/suite_spatialocc`
+   - `python tools/experiments/musep/evaluate_musep_ablation_suite.py --runs A0=outputs/experiments/musep/suite_spatialocc/A0 A5=outputs/experiments/musep/suite_spatialocc/A5 --output_json outputs/experiments/musep/reports/a0_a5_eval.json`
+4. **Run & evaluate 3DPSG ablations (`B0`–`B5`):**
+   - `python tools/experiments/3dpsg/run_3dpsg_ablation_suite.py --suite B0 B1 B2 B3 B4 B5 --musep_runs_dir outputs/experiments/musep/suite_spatialocc/A5 --output_root outputs/experiments/3dpsg/suite_spatialocc`
+   - `python tools/experiments/3dpsg/evaluate_3dpsg_ablation_suite.py --runs B0=outputs/experiments/3dpsg/suite_spatialocc/B0 B5=outputs/experiments/3dpsg/suite_spatialocc/B5 --output_json outputs/experiments/3dpsg/reports/b0_b5_eval.json`
+5. **Run & evaluate SymGrap ablations (`C0`–`C4`):**
+   - `python tools/experiments/symgrap/run_symgrap_ablation_suite.py --suite C0 C1 C2 C3 C4 --scene_graphs_dir outputs/experiments/3dpsg/suite_spatialocc/B5 --program_mode benchmark_program --output_root outputs/experiments/symgrap/suite_spatialocc`
+   - `python tools/experiments/symgrap/evaluate_symgrap_ablation_suite.py --runs C0=outputs/experiments/symgrap/suite_spatialocc/C0 C4=outputs/experiments/symgrap/suite_spatialocc/C4 --output_json outputs/experiments/symgrap/reports/c0_c4_eval.json`
+6. **Run & evaluate Dual Explainability ablations (`D0`–`D4`):**
+   - `python tools/experiments/explainability/run_explainability_ablation_suite.py --suite D0 D1 D2 D3 D4 --scene_graphs_dir outputs/experiments/3dpsg/suite_spatialocc/B5 --symgrap_dir outputs/experiments/symgrap/suite_spatialocc/C4 --output_root outputs/experiments/explainability/suite_spatialocc`
+   - `python tools/experiments/explainability/evaluate_explainability_ablation_suite.py --runs D0=outputs/experiments/explainability/suite_spatialocc/D0 D4=outputs/experiments/explainability/suite_spatialocc/D4 --output_json outputs/experiments/explainability/reports/d0_d4_eval.json`
+7. **Run & evaluate End-to-End system & leave-one-module-out ablations (`E0`–`E5`):**
+   - `python tools/experiments/end_to_end/run_end_to_end_ablation_suite.py --suite E0 E1 E2 E3 E4 E5 --dataset clevr_spatialocc_10k --split val --program_mode benchmark_program --output_root outputs/experiments/end_to_end/spatialocc_e0_e5`
+   - `python tools/experiments/end_to_end/evaluate_end_to_end_ablation_suite.py --runs E0=outputs/experiments/end_to_end/spatialocc_e0_e5/E0 E4=outputs/experiments/end_to_end/spatialocc_e0_e5/E4 --output_json outputs/experiments/end_to_end/reports/e0_e5_eval.json`
+
+See [`experiments/EXPERIMENT_REGISTRY.md`](experiments/EXPERIMENT_REGISTRY.md) and [`JOURNAL_EXTENSION_COMPLETION_AUDIT.md`](JOURNAL_EXTENSION_COMPLETION_AUDIT.md) for the complete experiment inventory and requirement audit.

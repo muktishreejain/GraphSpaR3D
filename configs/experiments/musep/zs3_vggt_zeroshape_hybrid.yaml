@@ -1,0 +1,54 @@
+# ZS3: Uncertainty-Gated Hybrid of Observed VGGT Point Cloud + ZeroShape-W / Amodal Depth Completion
+experiment:
+  ablation_id: "ZS3"
+  name: "musep_zs3_vggt_zeroshape_hybrid"
+  branch: "experiment/musep/zeroshape-comparison"
+  seed: 42
+
+amodal:
+  ablation_id: "ZS3"
+  enabled: true
+  backend: "self_contained"
+  enforce_visible_superset: true
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    untrained_checkpoint_policy: "strict"
+
+occlusion_geometry:
+  enabled: true
+  min_points_threshold: 40
+  fallback_to_2d: true
+  save_pointclouds_npz: true
+  amodal_depth:
+    enabled: true
+    method: "harmonic_jacobian"
+    enforce_occluder_clearance: true
+  partial_geometry:
+    enable_hidden_completion: true
+    enable_symmetry_thickness_prior: true
+    export_policy: "uncertainty_weighted_amodal"
+
+zeroshape_w:
+  repo_path: "external/ZeroShape"
+  checkpoint_path: "checkpoints/geometry/zeroshape_w/zeroshape_w.pt"
+  entrypoint_module: "zeroshape.inference"
+  entrypoint_class: "ZeroShapePredictor"
+  crop_resolution: 224
+  max_sampled_points: 1024
+  icp_iterations: 12
+  min_observed_anchor_points: 25
+  uncertainty_blend_cap: 0.75
+  strict_availability: true
+
+zeroshape_comparison:
+  mode: "zs3_vggt_zeroshape_hybrid"
+  hybrid_max_zeroshape_uncertainty: 0.55
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

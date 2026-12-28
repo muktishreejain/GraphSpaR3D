@@ -1,0 +1,39 @@
+# Component Ablation A3-MCDropoutEnsemble: Epistemic Uncertainty via MC Dropout & Deep Ensembles
+experiment:
+  ablation_id: "A3_comp_mc_ensemble"
+  name: "musep_a3_mc_dropout_ensemble"
+  branch: "experiment/musep/uncertainty-estimation"
+  seed: 42
+
+amodal:
+  enabled: true
+  backend: "self_contained"
+  enforce_visible_superset: true
+  save_prob_maps: true
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    untrained_checkpoint_policy: "strict"
+
+occlusion_geometry:
+  enabled: true
+  save_pointclouds_npz: true
+
+uncertainty_estimation:
+  enabled: true
+  bootstrap_trials: 24
+  temperature_scaling_json: "checkpoints/calibration/musep_temperatures.json"
+  mc_dropout_enabled: true
+  mc_dropout_passes: 12
+  ensemble_checkpoint_paths:
+    - "checkpoints/experiments/musep/amodal_completer_seed42.pth"
+    - "checkpoints/experiments/musep/amodal_completer_seed43.pth"
+    - "checkpoints/experiments/musep/amodal_completer_seed44.pth"
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

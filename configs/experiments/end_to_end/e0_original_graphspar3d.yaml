@@ -1,0 +1,49 @@
+# E0: Original GraphSpaR3D Baseline (A0 MuSeP + B0 3DPSG + C0 SymGrap + D0 Dual Explainability)
+experiment:
+  ablation_id: "E0"
+  name: "e2e_e0_original_graphspar3d"
+  branch: "feature/journal"
+  seed: 42
+
+amodal:
+  ablation_id: "A0"
+  enabled: false
+occlusion_geometry:
+  enabled: false
+uncertainty_estimation:
+  enabled: false
+occlusion_severity:
+  enabled: false
+
+psg3d_journal:
+  ablation_id: "B0"
+  probabilistic_association:
+    enabled: false
+  explicit_occlusion_edges:
+    enabled: false
+  adaptive_refinement:
+    enabled: false
+  missing_object_hypotheses:
+    enabled: false
+
+symgrap_journal:
+  ablation_id: "C0"
+  confidence_weighted: false
+  probabilistic_traversal: false
+  occlusion_aware_ops: false
+  multi_hypothesis:
+    enabled: false
+  abstention:
+    enabled: false
+
+explainability_journal:
+  ablation_id: "D0"
+  uncertainty_graph_cot_enabled: false
+  occlusion_counterfactual:
+    enabled: false
+  vlm_comparison:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
