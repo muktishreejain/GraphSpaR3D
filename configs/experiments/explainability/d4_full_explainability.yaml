@@ -1,0 +1,26 @@
+# D4: Full Proposed Dual Explainability System (D1 Occlusion Counterfactuals + D2 Uncertainty Graph-CoT + D3 VLM Comparison + 7-Metric Faithfulness)
+experiment:
+  ablation_id: "D4"
+  name: "explain_d4_full_proposed"
+  branch: "feature/journal"
+  seed: 42
+
+explainability_journal:
+  ablation_id: "D4"
+  uncertainty_graph_cot_enabled: true
+  occlusion_counterfactual:
+    enabled: true
+    uncertain_edge_threshold: 0.35
+    max_interventions_per_type: 4
+  vlm_comparison:
+    enabled: true
+    enable_qwen_refinement: true
+    enable_independent_vlm_baseline: true
+    qwen_model_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+    qwen_local_path: "checkpoints/qwen/Qwen2.5-VL-3B"
+    independent_vlm_model_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+    independent_vlm_local_path: "checkpoints/qwen/Qwen2.5-VL-3B"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

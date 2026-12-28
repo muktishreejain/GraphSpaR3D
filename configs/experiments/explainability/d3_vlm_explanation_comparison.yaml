@@ -1,0 +1,24 @@
+# D3: Four-Way VLM Explanation Comparison (Original CoT vs. Uncertainty CoT vs. Locked Qwen-VL vs. Independent VLM)
+experiment:
+  ablation_id: "D3"
+  name: "explain_d3_vlm_comparison"
+  branch: "experiment/explainability/vlm-comparison"
+  seed: 42
+
+explainability_journal:
+  ablation_id: "D3"
+  uncertainty_graph_cot_enabled: true
+  occlusion_counterfactual:
+    enabled: false
+  vlm_comparison:
+    enabled: true
+    enable_qwen_refinement: true
+    enable_independent_vlm_baseline: true
+    qwen_model_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+    qwen_local_path: "checkpoints/qwen/Qwen2.5-VL-3B"
+    independent_vlm_model_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+    independent_vlm_local_path: "checkpoints/qwen/Qwen2.5-VL-3B"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
