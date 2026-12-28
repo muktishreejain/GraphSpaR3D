@@ -66,8 +66,8 @@
 
 ### Phase 5: End-to-End Integration (`E2E-EXP-01`)
 - **Research Hypothesis:** Joint integration of improved MuSeP (`A5`), 3DPSG (`B5`), SymGrap (`C4`), and Dual Explainability (`D4`) provides super-additive gains in occlusion VQA accuracy, calibration, and explanation faithfulness under single-RGB-image inference.
-- **Configuration Files:** `configs/experiments/end_to_end/{e0_original_graphspar3d,e1_improved_musep_only,e2_improved_musep_and_3dpsg,e3_musep_3dpsg_symgrap,e4_full_journal_system,e5a_leave_out_musep,e5b_leave_out_3dpsg,e5c_leave_out_symgrap,e5d_leave_out_explainability}.yaml`
+- **Configuration Files:** `configs/experiments/end_to_end/{e0_original_graphspar3d,e1_improved_musep_only,e2_improved_musep_and_3dpsg,e3_musep_3dpsg_symgrap,e4_full_journal_system,e5a_leave_out_musep,e5b_leave_out_3dpsg,e5c_leave_out_symgrap,e5d_leave_out_explainability,baseline_comparisons}.yaml` and per-dataset configurations `configs/experiments/datasets/{clevr,cogent,clevr_spatialocc_10k,super_clevr_3d,scanqa_single_frame,kins,cocoa,d2sa,scannet_geometry_eval,scannetpp_geometry_eval}.yaml`.
 - **Dataset Requirements:** `clevr_spatialocc_10k`, `clevr`, `cogent`, `super_clevr_3d`, `scanqa_single_frame`.
-- **Scripts Generated:** `tools/experiments/end_to_end/{run_end_to_end_ablation_suite,evaluate_end_to_end_ablation_suite}.py`
+- **Scripts Generated:** `tools/experiments/datasets/prepare_and_audit_datasets.py`, `tools/experiments/end_to_end/{run_end_to_end_ablation_suite,evaluate_end_to_end_ablation_suite,aggregate_journal_results}.py`.
 - **Required Checkpoints:** Baseline checkpoints + trained Phase 1–2 self-contained checkpoints (+ optional Qwen-VL).
 - **Execution Status:** `CODE_GENERATED_NOT_EXECUTED`
