@@ -1,0 +1,22 @@
+# Dataset Configuration: Super-CLEVR-3D (Object Parts, 3D Poses, and Occlusion Benchmark)
+dataset_adapter:
+  name: super_clevr_3d
+  data_root: data/Super_CLEVR_3D
+  questions_subdir: questions
+  scenes_subdir: scenes
+  images_subdir: images
+  amodal_masks_subdir: amodal_masks
+  splits: [train, val, test]
+  default_eval_split: val
+  modality_policy:
+    inference_inputs: [rgb_image, natural_language_question]
+    forbid_gt_at_inference: true
+  capabilities:
+    supports_vqa: true
+    supports_visible_masks_gt: true
+    supports_amodal_masks_gt: true
+    supports_occlusion_ratio_gt: true
+    supports_3d_geometry_gt: true
+    supports_object_parts_gt: true
+    supports_3d_pose_gt: true
+    supports_symbolic_programs_gt: true
