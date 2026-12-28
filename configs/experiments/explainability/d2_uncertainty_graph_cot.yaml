@@ -1,0 +1,18 @@
+# D2: Uncertainty-Aware Graph-CoT (Observed vs. Inferred Provenance + Alternative Interpretations)
+experiment:
+  ablation_id: "D2"
+  name: "explain_d2_uncertainty_graph_cot"
+  branch: "experiment/explainability/uncertainty-explanations"
+  seed: 42
+
+explainability_journal:
+  ablation_id: "D2"
+  uncertainty_graph_cot_enabled: true
+  occlusion_counterfactual:
+    enabled: false
+  vlm_comparison:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
