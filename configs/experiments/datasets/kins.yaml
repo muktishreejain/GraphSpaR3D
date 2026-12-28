@@ -1,0 +1,17 @@
+# Dataset Configuration: KINS (KITTI INStance Amodal Driving Benchmark)
+# Used exclusively for single-RGB-image visible/amodal segmentation & occlusion severity evaluation.
+dataset_adapter:
+  name: kins
+  data_root: data/KINS
+  splits: [train, val, testing]
+  default_eval_split: val
+  modality_policy:
+    inference_inputs: [rgb_image]
+    forbid_gt_at_inference: true
+  capabilities:
+    supports_vqa: false
+    supports_visible_masks_gt: true
+    supports_amodal_masks_gt: true
+    supports_occlusion_ratio_gt: true
+    supports_3d_geometry_gt: false
+    supports_symbolic_programs_gt: false
