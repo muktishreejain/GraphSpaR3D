@@ -1,0 +1,21 @@
+# B0: Original 3DPSG Baseline Scene Graph Construction
+experiment:
+  ablation_id: "B0"
+  name: "3dpsg_b0_original"
+  branch: "experiment/3dpsg/probabilistic-association"
+  seed: 42
+
+psg3d_journal:
+  ablation_id: "B0"
+  probabilistic_association:
+    enabled: false
+  explicit_occlusion_edges:
+    enabled: false
+  adaptive_refinement:
+    enabled: false
+  missing_object_hypotheses:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

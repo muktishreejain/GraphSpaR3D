@@ -1,0 +1,24 @@
+# B4: Conservative Missing-Object Hypothesis Handling (Strict Unconfirmed Tier Separation)
+experiment:
+  ablation_id: "B4"
+  name: "3dpsg_b4_missing_object_hypotheses"
+  branch: "experiment/3dpsg/missing-object-recovery"
+  seed: 42
+
+psg3d_journal:
+  ablation_id: "B4"
+  probabilistic_association:
+    enabled: false
+  explicit_occlusion_edges:
+    enabled: false
+  adaptive_refinement:
+    enabled: false
+  missing_object_hypotheses:
+    enabled: true
+    directly_observed_min_visibility: 0.85
+    min_hypothesis_existence_prob: 0.22
+    max_hypotheses_per_scene: 4
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

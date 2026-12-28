@@ -1,0 +1,25 @@
+# B2: Explicit Directed Occlusion Edges (Separate from Spatial Relations, Multi-Occluder Ambiguity)
+experiment:
+  ablation_id: "B2"
+  name: "3dpsg_b2_explicit_occlusion_edges"
+  branch: "experiment/3dpsg/occlusion-edges"
+  seed: 42
+
+psg3d_journal:
+  ablation_id: "B2"
+  probabilistic_association:
+    enabled: false
+  explicit_occlusion_edges:
+    enabled: true
+    min_occlusion_probability: 0.28
+    ambiguity_margin_max: 0.18
+    max_plausible_occluders_per_node: 3
+    mirror_to_legacy_graph_edges: true
+  adaptive_refinement:
+    enabled: false
+  missing_object_hypotheses:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

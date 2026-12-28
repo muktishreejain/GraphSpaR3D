@@ -1,0 +1,24 @@
+# Component Ablation B1-NoVeto: Probabilistic Association without Occluder-Occludee Merge Veto
+experiment:
+  ablation_id: "B1_comp_no_occluder_veto"
+  name: "3dpsg_b1_no_occluder_veto"
+  branch: "experiment/3dpsg/probabilistic-association"
+  seed: 42
+
+psg3d_journal:
+  ablation_id: "B1_comp_no_occluder_veto"
+  probabilistic_association:
+    enabled: true
+    merge_probability_threshold: 0.68
+    occluder_depth_gap_veto: 99.0
+    occluder_hidden_overlap_veto: 1.0
+  explicit_occlusion_edges:
+    enabled: false
+  adaptive_refinement:
+    enabled: false
+  missing_object_hypotheses:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

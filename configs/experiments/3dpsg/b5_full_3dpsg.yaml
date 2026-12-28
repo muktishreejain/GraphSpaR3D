@@ -1,0 +1,44 @@
+# B5: Full Proposed 3DPSG (B1 Association + B2 Explicit Occlusion Edges + B3 Adaptive Refinement + B4 Missing-Object Hypotheses)
+experiment:
+  ablation_id: "B5"
+  name: "3dpsg_b5_full_proposed"
+  branch: "feature/journal"
+  seed: 42
+
+psg3d_journal:
+  ablation_id: "B5"
+  scorer_checkpoint: "checkpoints/experiments/3dpsg/graph_scorer_best.pt"
+  probabilistic_association:
+    enabled: true
+    merge_probability_threshold: 0.68
+    occluder_depth_gap_veto: 0.045
+    occluder_hidden_overlap_veto: 0.12
+    min_semantic_sim_for_split_merge: 0.72
+  explicit_occlusion_edges:
+    enabled: true
+    min_occlusion_probability: 0.28
+    ambiguity_margin_max: 0.18
+    max_plausible_occluders_per_node: 3
+    mirror_to_legacy_graph_edges: true
+  adaptive_refinement:
+    enabled: true
+    spatial_deadzone: 0.035
+    min_spatial_edge_prob: 0.52
+    enable_cycle_breaking: true
+    enable_occlusion_depth_consistency: true
+    max_depth_nudge_sigma: 1.5
+  missing_object_hypotheses:
+    enabled: true
+    directly_observed_min_visibility: 0.85
+    min_hypothesis_existence_prob: 0.22
+    max_hypotheses_per_scene: 4
+
+graph_loss:
+  lambda_node: 1.0
+  lambda_relation: 1.0
+  lambda_occlusion: 1.25
+  lambda_consistency: 0.50
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
