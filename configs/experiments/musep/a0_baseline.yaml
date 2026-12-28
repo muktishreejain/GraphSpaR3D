@@ -1,0 +1,24 @@
+# MuSeP Experiment A0 — Original SAM 2.1 + VGGT Baseline (Geometry Reference)
+experiment:
+  ablation_id: "A0"
+  name: "musep_a0_baseline"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+
+amodal:
+  ablation_id: "A0"
+  enabled: false
+  backend: "sam2_visible_only"
+
+occlusion_geometry:
+  enabled: false
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
