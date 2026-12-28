@@ -1,0 +1,38 @@
+# A3: Baseline + Full Six-Source Decoupled Uncertainty Estimation & Calibration
+experiment:
+  ablation_id: "A3"
+  name: "musep_a3_uncertainty_estimation"
+  branch: "experiment/musep/uncertainty-estimation"
+  seed: 42
+
+amodal:
+  ablation_id: "A3"
+  enabled: false
+  backend: "sam2_visible_only"
+
+occlusion_geometry:
+  enabled: false
+  min_points_threshold: 50
+  fallback_to_2d: true
+
+uncertainty_estimation:
+  enabled: true
+  enable_segmentation_uncertainty: true
+  enable_amodal_uncertainty: true
+  enable_depth_uncertainty: true
+  enable_geometric_uncertainty: true
+  enable_existence_uncertainty: true
+  enable_attribute_uncertainty: true
+  bootstrap_trials: 24
+  bootstrap_seed: 42
+  temperature_scaling_json: "checkpoints/calibration/musep_temperatures.json"
+  mc_dropout_enabled: false
+  mc_dropout_passes: 8
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

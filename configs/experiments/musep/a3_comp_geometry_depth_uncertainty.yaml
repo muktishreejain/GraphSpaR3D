@@ -1,0 +1,33 @@
+# Component Ablation A3-GeomDepthOnly: Isolate Monocular Depth & 3D Geometric Bootstrap Uncertainty
+experiment:
+  ablation_id: "A3_comp_geom_depth_only"
+  name: "musep_a3_geometry_depth_uncertainty_only"
+  branch: "experiment/musep/uncertainty-estimation"
+  seed: 42
+
+amodal:
+  enabled: false
+  backend: "sam2_visible_only"
+
+occlusion_geometry:
+  enabled: true
+  save_pointclouds_npz: true
+
+uncertainty_estimation:
+  enabled: true
+  enable_segmentation_uncertainty: false
+  enable_amodal_uncertainty: false
+  enable_depth_uncertainty: true
+  enable_geometric_uncertainty: true
+  enable_existence_uncertainty: false
+  enable_attribute_uncertainty: false
+  bootstrap_trials: 32
+  bootstrap_seed: 42
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
