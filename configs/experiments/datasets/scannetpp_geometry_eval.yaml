@@ -1,0 +1,20 @@
+# Dataset Configuration: ScanNet++ Single-Frame Monocular 3D Geometry Evaluation
+# Feeds strictly ONE RGB frame at inference; metric depth & camera intrinsics are gated behind allow_ground_truth=True.
+dataset_adapter:
+  name: scannetpp_geometry_eval
+  data_root: data/ScanNetPP
+  depth_scale_mm: 1000.0
+  frame_stride: 20
+  splits: [train, val]
+  default_eval_split: val
+  modality_policy:
+    inference_inputs: [single_rgb_frame]
+    prohibited_at_inference: [laser_scan_mesh, rgbd_depth, multi_view_dslr]
+    forbid_gt_at_inference: true
+  capabilities:
+    supports_vqa: false
+    supports_visible_masks_gt: true
+    supports_amodal_masks_gt: false
+    supports_occlusion_ratio_gt: false
+    supports_3d_geometry_gt: true
+    supports_symbolic_programs_gt: false
