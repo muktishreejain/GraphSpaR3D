@@ -1,0 +1,18 @@
+# Dataset Configuration: COCOA (COCO Amodal Layered Occlusion Benchmark)
+# Used for single-RGB-image visible/amodal segmentation, occlusion severity, and directed occlusion-edge evaluation.
+dataset_adapter:
+  name: cocoa
+  data_root: data/COCOA
+  splits: [train, val]
+  default_eval_split: val
+  modality_policy:
+    inference_inputs: [rgb_image]
+    forbid_gt_at_inference: true
+  capabilities:
+    supports_vqa: false
+    supports_visible_masks_gt: true
+    supports_amodal_masks_gt: true
+    supports_occlusion_ratio_gt: true
+    supports_pairwise_occlusion_order_gt: true
+    supports_3d_geometry_gt: false
+    supports_symbolic_programs_gt: false

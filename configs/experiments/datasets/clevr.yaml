@@ -1,0 +1,18 @@
+# Dataset Configuration: CLEVR v1.0 (Single-RGB-Image Protocol)
+dataset_adapter:
+  name: clevr
+  data_root: data/CLEVR_v1.0
+  splits: [train, val, test]
+  default_eval_split: val
+  allow_analytic_amodal_gt: true
+  amodal_annotations_dir: data/CLEVR_v1.0/amodal_masks
+  modality_policy:
+    inference_inputs: [rgb_image, natural_language_question]
+    forbid_gt_at_inference: true
+  capabilities:
+    supports_vqa: true
+    supports_visible_masks_gt: true
+    supports_amodal_masks_gt: true
+    supports_occlusion_ratio_gt: true
+    supports_3d_geometry_gt: true
+    supports_symbolic_programs_gt: true
