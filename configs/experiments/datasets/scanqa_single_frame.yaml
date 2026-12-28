@@ -1,0 +1,31 @@
+# Dataset Configuration: ScanQA under Strict Single-RGB-Frame Protocol
+# IMPORTANT: Reported strictly separately from standard full-3D RGB-D ScanQA.
+dataset_adapter:
+  name: scanqa_single_frame
+  data_root: data/ScanQA
+  qa_dir: data/ScanQA/qa
+  scannet_frames_dir: data/ScanQA/scannet_frames_25k
+  splits: [train, val, test_w_obj, test_wo_obj]
+  default_eval_split: val
+  frame_selection:
+    strategy: sharpness_entropy_keyframe
+    max_candidate_frames: 16
+    min_laplacian_var: 25.0
+    seed: 42
+    eval_min_visible_pixels: 40
+    uses_ground_truth_answer: false
+  protocol_declaration:
+    protocol_id: graphspar3d_single_frame_scanqa
+    comparable_to_full_3d_scanqa_benchmark: false
+    preserve_unobservable_frame_limitations: true
+  modality_policy:
+    inference_inputs: [single_selected_rgb_frame, natural_language_question]
+    prohibited_at_inference: [multi_view_rgb, rgbd_depth, full_3d_point_cloud, scannet_mesh, gt_object_boxes]
+    forbid_gt_at_inference: true
+  capabilities:
+    supports_vqa: true
+    supports_visible_masks_gt: true
+    supports_amodal_masks_gt: false
+    supports_occlusion_ratio_gt: false
+    supports_3d_geometry_gt: true
+    supports_symbolic_programs_gt: false
