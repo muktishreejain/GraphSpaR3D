@@ -1,0 +1,26 @@
+# B3: Evidence-Driven Adaptive Graph Refinement & Cycle-Free Probabilistic Spatial Edges
+experiment:
+  ablation_id: "B3"
+  name: "3dpsg_b3_adaptive_refinement"
+  branch: "experiment/3dpsg/adaptive-refinement"
+  seed: 42
+
+psg3d_journal:
+  ablation_id: "B3"
+  probabilistic_association:
+    enabled: false
+  explicit_occlusion_edges:
+    enabled: false
+  adaptive_refinement:
+    enabled: true
+    spatial_deadzone: 0.035
+    min_spatial_edge_prob: 0.52
+    enable_cycle_breaking: true
+    enable_occlusion_depth_consistency: true
+    max_depth_nudge_sigma: 1.5
+  missing_object_hypotheses:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
