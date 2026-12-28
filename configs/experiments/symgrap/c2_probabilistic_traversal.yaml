@@ -1,0 +1,20 @@
+# C2: Confidence-Weighted Execution + Probabilistic Relation Traversal (Multi-Target Ambiguity Preservation)
+experiment:
+  ablation_id: "C2"
+  name: "symgrap_c2_probabilistic_traversal"
+  branch: "experiment/symgrap/probabilistic-execution"
+  seed: 42
+
+symgrap_journal:
+  ablation_id: "C2"
+  confidence_weighted: true
+  probabilistic_traversal: true
+  occlusion_aware_ops: false
+  multi_hypothesis:
+    enabled: false
+  abstention:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

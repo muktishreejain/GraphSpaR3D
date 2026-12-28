@@ -1,0 +1,20 @@
+# Component Ablation C4-OccOpsOnly: Isolate Occlusion-Aware Symbolic Operations (Explicit Occlusion Edges & Tiers)
+experiment:
+  ablation_id: "C4_comp_occlusion_ops"
+  name: "symgrap_c4_occlusion_ops_only"
+  branch: "experiment/symgrap/occlusion-reasoning"
+  seed: 42
+
+symgrap_journal:
+  ablation_id: "C4_comp_occlusion_ops"
+  confidence_weighted: true
+  probabilistic_traversal: true
+  occlusion_aware_ops: true
+  multi_hypothesis:
+    enabled: false
+  abstention:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

@@ -1,0 +1,24 @@
+# C3: Pruned Multi-Hypothesis Scene Graph Marginalization P(y|I,Q) = sum_G P(y|G,Q)P(G|I)
+experiment:
+  ablation_id: "C3"
+  name: "symgrap_c3_multiple_graph_hypotheses"
+  branch: "experiment/symgrap/multi-hypothesis"
+  seed: 42
+
+symgrap_journal:
+  ablation_id: "C3"
+  confidence_weighted: true
+  probabilistic_traversal: true
+  occlusion_aware_ops: false
+  multi_hypothesis:
+    enabled: true
+    max_hypotheses: 6
+    min_hypothesis_weight: 0.04
+    uncertain_edge_threshold: 0.35
+    include_unconfirmed_node_branches: true
+  abstention:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
