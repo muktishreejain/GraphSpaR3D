@@ -1,0 +1,36 @@
+# Component Ablation SEV0: Visible-Mask Concavity & Depth-Cliff Proxy (No Amodal Masks)
+experiment:
+  ablation_id: "SEV0"
+  name: "musep_sev0_visible_fill_proxy"
+  branch: "experiment/musep/occlusion-severity"
+  seed: 42
+
+amodal:
+  ablation_id: "SEV0"
+  enabled: false
+  backend: "sam2_visible_only"
+
+occlusion_geometry:
+  enabled: true
+  save_pointclouds_npz: true
+
+uncertainty_estimation:
+  enabled: true
+
+occlusion_severity:
+  enabled: true
+  estimator: "visible_fill_proxy"
+  thresholds:
+    no_occlusion_max: 0.05
+    mild_occlusion_max: 0.25
+    moderate_occlusion_max: 0.55
+    min_amodal_confidence: 0.30
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+  write_integrated_v1_1: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

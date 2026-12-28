@@ -1,0 +1,31 @@
+# A0: Original SAM 2.1 + VGGT-1B Baseline
+experiment:
+  ablation_id: "A0"
+  name: "musep_a0_baseline"
+  branch: "experiment/musep/occlusion-severity"
+  seed: 42
+
+amodal:
+  ablation_id: "A0"
+  enabled: false
+  backend: "sam2_visible_only"
+
+occlusion_geometry:
+  enabled: false
+  min_points_threshold: 50
+  fallback_to_2d: true
+
+uncertainty_estimation:
+  enabled: false
+
+occlusion_severity:
+  enabled: false
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+  write_integrated_v1_1: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

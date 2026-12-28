@@ -1,0 +1,42 @@
+# Component Ablation SEV1: Direct Amodal Occlusion Ratio with Configurable Thresholds
+experiment:
+  ablation_id: "SEV1"
+  name: "musep_sev1_configurable_ratio_thresholds"
+  branch: "experiment/musep/occlusion-severity"
+  seed: 42
+
+amodal:
+  ablation_id: "SEV1"
+  enabled: true
+  backend: "self_contained"
+  enforce_visible_superset: true
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    untrained_checkpoint_policy: "strict"
+
+occlusion_geometry:
+  enabled: true
+  save_pointclouds_npz: true
+
+uncertainty_estimation:
+  enabled: true
+
+occlusion_severity:
+  enabled: true
+  estimator: "configurable_ratio_thresholds"
+  thresholds_json: "checkpoints/severity/calibrated_severity_thresholds.json"
+  thresholds:
+    no_occlusion_max: 0.05
+    mild_occlusion_max: 0.25
+    moderate_occlusion_max: 0.55
+    min_amodal_confidence: 0.30
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+  write_integrated_v1_1: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"

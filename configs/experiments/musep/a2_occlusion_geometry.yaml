@@ -1,0 +1,44 @@
+# A2: Baseline + Occlusion-Aware Monocular Geometry (Visible Masks Only)
+experiment:
+  ablation_id: "A2"
+  name: "musep_a2_occlusion_geometry"
+  branch: "experiment/musep/occlusion-severity"
+  seed: 42
+
+amodal:
+  ablation_id: "A2"
+  enabled: false
+  backend: "sam2_visible_only"
+
+occlusion_geometry:
+  enabled: true
+  min_points_threshold: 40
+  fallback_to_2d: true
+  save_pointclouds_npz: true
+  depth_consistency:
+    enable_boundary_desmear: true
+    erode_occluder_border_px: 2
+    occluder_depth_cliff_min: 0.03
+    enable_mad_filter: true
+    mad_outlier_sigma: 2.8
+  amodal_depth:
+    enabled: false
+  partial_geometry:
+    enable_hidden_completion: true
+    enable_symmetry_thickness_prior: true
+    export_policy: "uncertainty_weighted_amodal"
+
+uncertainty_estimation:
+  enabled: false
+
+occlusion_severity:
+  enabled: false
+
+musep_runner:
+  run_post_perception_filters: true
+  skip_visualizations: true
+  write_integrated_v1_1: true
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
