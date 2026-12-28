@@ -1,0 +1,31 @@
+# Component Ablation A1-arch-cobl — External CObL Layered Amodal Segmentation
+experiment:
+  ablation_id: "A1_arch_cobl"
+  name: "musep_a1_cobl_external"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+
+amodal:
+  ablation_id: "A1_arch_cobl"
+  enabled: true
+  backend: "cobl"
+  enforce_visible_superset: true
+  ratio_estimator: "binary_area"
+  cobl:
+    repo_path: "external/CObL"
+    checkpoint_path: "checkpoints/amodal/cobl/cobl_best.pth"
+    score_threshold: 0.40
+    mask_threshold: 0.50
+    min_visible_match_iou: 0.20
+
+musep_runner:
+  run_vggt_and_depth_split: true
+  run_attributes_and_lifting: true
+  run_post_perception_filters: true
+  skip_visualizations: true

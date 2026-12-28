@@ -1,0 +1,43 @@
+# MuSeP Experiment A0 — Original SAM 2.1 + VGGT Baseline
+# Branch: experiment/musep/amodal-segmentation
+# Preserves exact baseline visible segmentation and VGGT geometry without amodal completion.
+
+experiment:
+  ablation_id: "A0"
+  name: "musep_a0_sam2_vggt_baseline"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  # Supported: clevr | cogent | clevr_spatialocc_10k | super_clevr_3d | scanqa_single_frame
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+  frame_selection:
+    # Used only when dataset_adapter.name == scanqa_single_frame (strictly GT-free)
+    strategy: "sharpness_entropy_keyframe"
+    max_candidate_frames: 16
+    min_laplacian_var: 25.0
+    seed: 42
+    eval_min_visible_pixels: 40
+
+amodal:
+  ablation_id: "A0"
+  enabled: false
+  backend: "sam2_visible_only"
+  enforce_visible_superset: true
+  min_valid_pixels: 10
+  save_prob_maps: false
+
+musep_runner:
+  run_vggt_and_depth_split: true
+  run_attributes_and_lifting: true
+  run_post_perception_filters: true
+  skip_visualizations: true
+
+evaluation:
+  match_iou_threshold: 0.50
+  match_center_dist_px: 28.0
+  occluded_subset_min_gt_ratio: 0.05
+  ece_bins: 10

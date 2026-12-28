@@ -1,0 +1,96 @@
+# MuSeP Experiment A1 — Baseline + Single-Image Amodal Segmentation
+# Branch: experiment/musep/amodal-segmentation
+# Retains SAM 2.1 visible discovery and VGGT baseline while adding configurable amodal completion.
+
+experiment:
+  ablation_id: "A1"
+  name: "musep_a1_amodal_segmentation"
+  seed: 42
+  base_config_dir: "configs"
+
+dataset_adapter:
+  # Supported: clevr | cogent | clevr_spatialocc_10k | super_clevr_3d | scanqa_single_frame
+  name: "clevr_spatialocc_10k"
+  split: "val"
+  verify_no_leakage: true
+  allow_analytic_amodal_gt: true
+  frame_selection:
+    # Used only when dataset_adapter.name == scanqa_single_frame (strictly GT-free)
+    strategy: "sharpness_entropy_keyframe"
+    max_candidate_frames: 16
+    min_laplacian_var: 25.0
+    seed: 42
+    eval_min_visible_pixels: 40
+
+amodal:
+  ablation_id: "A1"
+  enabled: true
+  # Independently selectable backends: self_contained | cobl | eureka_irais
+  backend: "self_contained"
+  enforce_visible_superset: true
+  min_valid_pixels: 10
+  save_prob_maps: false
+
+  self_contained:
+    dinov2_dir: "checkpoints/dinov2_vitb14"
+    checkpoint_path: "checkpoints/experiments/musep/amodal_completer_best.pth"
+    roi_size: 224
+    roi_expand_factor: 2.2
+    hidden_dim: 128
+    num_attention_heads: 4
+    dropout: 0.10
+    amodal_prob_threshold: 0.50
+    occluded_prob_threshold: 0.45
+    untrained_checkpoint_policy: "strict"
+
+  cobl:
+    repo_path: "external/CObL"
+    checkpoint_path: "checkpoints/amodal/cobl/cobl_best.pth"
+    model_config_path: null
+    score_threshold: 0.40
+    mask_threshold: 0.50
+    min_visible_match_iou: 0.20
+
+  eureka_irais:
+    variant: "eureka"
+    repo_path: "external/EUREKA_IRAIS"
+    checkpoint_path: "checkpoints/amodal/eureka_irais/amodal_best.pth"
+    model_config_path: null
+    mask_threshold: 0.50
+
+  # Configurable experiment thresholds (consumed via OcclusionSeverityEstimator interface)
+  occlusion_severity:
+    no_occlusion_max: 0.05
+    mild_occlusion_max: 0.25
+    moderate_occlusion_max: 0.55
+    min_amodal_confidence: 0.30
+
+training:
+  dataset: "clevr"
+  train_split: "train"
+  val_split: "val"
+  max_train_images: null
+  max_val_images: 1000
+  epochs: 20
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.0001
+  synthetic_occluder_prob: 0.35
+  bce_weight: 1.0
+  dice_weight: 1.0
+  occluded_region_weight: 1.5
+  quality_mse_weight: 0.5
+  seed: 42
+  output_checkpoint: "checkpoints/experiments/musep/amodal_completer_best.pth"
+
+musep_runner:
+  run_vggt_and_depth_split: true
+  run_attributes_and_lifting: true
+  run_post_perception_filters: true
+  skip_visualizations: true
+
+evaluation:
+  match_iou_threshold: 0.50
+  match_center_dist_px: 28.0
+  occluded_subset_min_gt_ratio: 0.05
+  ece_bins: 10
