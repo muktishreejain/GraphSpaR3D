@@ -36,7 +36,10 @@ $$\text{Input: } (I_{\text{RGB}}, Q) \longrightarrow \text{Output: } (\hat{y}, \
 - `configs/experiments/end_to_end/e5b_leave_out_3dpsg.yaml`
 - `configs/experiments/end_to_end/e5c_leave_out_symgrap.yaml`
 - `configs/experiments/end_to_end/e5d_leave_out_explainability.yaml`
-- `tools/experiments/end_to_end/{run_end_to_end_ablation_suite,evaluate_end_to_end_ablation_suite}.py`
+- `configs/experiments/end_to_end/baseline_comparisons.yaml`
+- `configs/experiments/datasets/{clevr,cogent,clevr_spatialocc_10k,super_clevr_3d,scanqa_single_frame,kins,cocoa,d2sa,scannet_geometry_eval,scannetpp_geometry_eval}.yaml`
+- `tools/experiments/datasets/prepare_and_audit_datasets.py`
+- `tools/experiments/end_to_end/{run_end_to_end_ablation_suite,evaluate_end_to_end_ablation_suite,aggregate_journal_results}.py`
 
 ## 5. Existing Modules Reused
 
@@ -62,6 +65,15 @@ End-to-end VQA evaluation supports:
 - `clevr` and `cogent`
 - `super_clevr_3d` (parts, 3D poses, occlusion)
 - `scanqa_single_frame` (strictly single-RGB-frame protocol, reported separately from full-3D ScanQA)
+
+Audit dataset splits and export the answer-free single-RGB-frame ScanQA keyframe manifest before running experiments:
+
+```powershell
+python tools/experiments/datasets/prepare_and_audit_datasets.py `
+  --dataset_config configs/experiments/datasets/scanqa_single_frame.yaml `
+  --export_scanqa_keyframe_manifest outputs/experiments/datasets/scanqa_manifests `
+  --output_json outputs/experiments/datasets/scanqa_audit.json
+```
 
 ## 9. Dataset Directory Structure
 
@@ -125,6 +137,15 @@ python tools/experiments/end_to_end/evaluate_end_to_end_ablation_suite.py `
   --dataset clevr_spatialocc_10k `
   --split val `
   --output_json outputs/experiments/end_to_end/reports/e0_e5_eval.json
+
+# Aggregate cross-module & baseline comparison tables (strictly separating single-frame vs. full-3D ScanQA)
+python tools/experiments/end_to_end/aggregate_journal_results.py `
+  --musep_report outputs/experiments/musep/reports/a0_a5_spatialocc_eval.json `
+  --psg3d_report outputs/experiments/3dpsg/reports/b0_b5_eval.json `
+  --symgrap_report outputs/experiments/symgrap/reports/c0_c4_eval.json `
+  --explainability_report outputs/experiments/explainability/reports/d0_d4_eval.json `
+  --e2e_report outputs/experiments/end_to_end/reports/e0_e5_eval.json `
+  --output_dir outputs/experiments/end_to_end/reports/consolidated
 ```
 
 ## 15. Expected Outputs

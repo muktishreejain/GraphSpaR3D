@@ -1,0 +1,37 @@
+# Reproducible Single-Image Baseline & System Comparison Specification
+# Ensures all single-image baselines share identical splits, random seeds, and input protocols,
+# and keeps external full-scene 3D ScanQA reference numbers strictly separated from single-frame ScanQA.
+
+experiment:
+  id: BASELINE_COMPARISON_MATRIX
+  seed: 42
+  inference_protocol: single_rgb_image_plus_nl_question
+
+single_image_systems:
+  original_graphspar3d_e0:
+    config: configs/experiments/end_to_end/e0_original_graphspar3d.yaml
+    description: "Original GraphSpaR3D baseline (SAM 2.1 + VGGT + deterministic 3DPSG/SymGrap + baseline Graph-CoT)"
+    input_modality: single_rgb_image
+  deterministic_reasoner_on_journal_perception_e5c:
+    config: configs/experiments/end_to_end/e5c_leave_out_symgrap.yaml
+    description: "Journal MuSeP (A5) + Journal 3DPSG (B5) + Original Deterministic SymGrap (C0)"
+    input_modality: single_rgb_image
+  independent_vlm_single_image_baseline:
+    config: configs/experiments/explainability/d3_vlm_explanation_comparison.yaml
+    mode_key: independent_vlm_baseline
+    description: "End-to-end single-RGB-image VLM baseline (Qwen-VL without symbolic scene graph)"
+    input_modality: single_rgb_image
+  proposed_graphspar3d_journal_e4:
+    config: configs/experiments/end_to_end/e4_full_journal_system.yaml
+    description: "Full proposed GraphSpaR3D journal extension (A5 + B5 + C4 + D4)"
+    input_modality: single_rgb_image
+
+external_full_3d_reference_separation:
+  scanqa_full_scene_3d_reference:
+    protocol_id: standard_full_3d_rgbd_scanqa
+    input_modality: full_3d_point_cloud_or_multiview_rgbd
+    directly_comparable_to_graphspar3d_single_frame: false
+    reporting_rule: >
+      Must always be rendered in a separate reference block labeled
+      'Standard Full-Scene 3D ScanQA (Multi-View RGB-D Point Cloud — External Protocol)'
+      and never merged into GraphSpaR3D single-RGB-frame comparison rows.

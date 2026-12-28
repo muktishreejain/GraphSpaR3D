@@ -397,7 +397,7 @@ The journal extension strictly preserves GraphSpaR3D's single-image VQA contract
 
 ## 4. Recommended Future Module Execution Order
 
-1. **Verify environment & baseline checkpoints:** Use the existing pinned Python 3.10 environment (`requirements.txt` / `environment.yml`) and verify `checkpoints/{sam2,vggt,dinov2_vitb14,shape_classifier_best.pth,color_classifier_best.pth,material_classifier_best.pth}`.
+1. **Verify environment, baseline checkpoints & dataset manifests:** Use the existing pinned Python 3.10 environment (`requirements.txt` / `environment.yml`), verify `checkpoints/{sam2,vggt,dinov2_vitb14,shape_classifier_best.pth,color_classifier_best.pth,material_classifier_best.pth}`, and optionally audit splits / build manifests via `python tools/experiments/datasets/prepare_and_audit_datasets.py --dataset_config configs/experiments/datasets/clevr_spatialocc_10k.yaml --output_json outputs/experiments/datasets/spatialocc_audit.json`.
 2. **Train & calibrate self-contained perception heads (Phase 1):**
    - `python tools/experiments/musep/train_amodal_completer.py --config configs/experiments/musep/a1_amodal_segmentation.yaml --dataset clevr`
    - `python tools/experiments/musep/calibrate_severity_thresholds.py --dataset clevr --split train`
@@ -417,5 +417,6 @@ The journal extension strictly preserves GraphSpaR3D's single-image VQA contract
 7. **Run & evaluate End-to-End system & leave-one-module-out ablations (`E0`–`E5`):**
    - `python tools/experiments/end_to_end/run_end_to_end_ablation_suite.py --suite E0 E1 E2 E3 E4 E5 --dataset clevr_spatialocc_10k --split val --program_mode benchmark_program --output_root outputs/experiments/end_to_end/spatialocc_e0_e5`
    - `python tools/experiments/end_to_end/evaluate_end_to_end_ablation_suite.py --runs E0=outputs/experiments/end_to_end/spatialocc_e0_e5/E0 E4=outputs/experiments/end_to_end/spatialocc_e0_e5/E4 --output_json outputs/experiments/end_to_end/reports/e0_e5_eval.json`
+   - `python tools/experiments/end_to_end/aggregate_journal_results.py --e2e_report outputs/experiments/end_to_end/reports/e0_e5_eval.json --output_dir outputs/experiments/end_to_end/reports/consolidated`
 
 See [`experiments/EXPERIMENT_REGISTRY.md`](experiments/EXPERIMENT_REGISTRY.md) and [`JOURNAL_EXTENSION_COMPLETION_AUDIT.md`](JOURNAL_EXTENSION_COMPLETION_AUDIT.md) for the complete experiment inventory and requirement audit.
