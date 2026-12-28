@@ -1,0 +1,18 @@
+# D0: Original Dual Explainability (Deterministic Graph-CoT + Node/Edge Removal Counterfactuals)
+experiment:
+  ablation_id: "D0"
+  name: "explain_d0_original"
+  branch: "experiment/explainability/counterfactual-occlusion"
+  seed: 42
+
+explainability_journal:
+  ablation_id: "D0"
+  uncertainty_graph_cot_enabled: false
+  occlusion_counterfactual:
+    enabled: false
+  vlm_comparison:
+    enabled: false
+
+dataset_adapter:
+  name: "clevr_spatialocc_10k"
+  split: "val"
